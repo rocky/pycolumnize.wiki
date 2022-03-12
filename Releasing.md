@@ -41,7 +41,6 @@
     $ make check
     $ git commit --amend .
     $ git push   # get CI testing going early
-    $ make check-full
 
 # Make sure pyenv is running and check newer versions
 
@@ -51,14 +50,14 @@
 
     $ . ./admin-tools/setup-python-3.0.sh
     $ git merge master
-    $ make check-full
+    $ make check
     $ ./admin-tools/check-3.0-3.5-versions.sh
     $ git push origin HEAD
 
 # Python 2.4-2.7
     $ . ./admin-tools/setup-python-2.4.sh
     $ git merge python-3.0-to-3.5
-    $ make check-full
+    $ make check
     $ . ./admin-tools/check-2.4-2.7-versions.sh
     $ git push origin HEAD
 
@@ -68,8 +67,7 @@
     $ pyenv local 3.9.10
     $ twine check dist/columnize-$__version__*
     $ git tag release-python-2.4-$__version__
-    $ . ./admin-tools/make-dist-3.1-3.2.sh
-    $ . ./admin-tools/make-dist-3.3-3.5.sh
+    $ . ./admin-tools/make-dist-3.0-3.5.sh
     $ . ./admin-tools/make-dist-newer.sh
     $ twine check dist/columnize-$__version__*
 
@@ -77,24 +75,24 @@
 
     $ [[ ! -d /tmp/gittest ]] && mkdir /tmp/gittest; pushd /tmp/gittest
     $ pyenv local 3.8.6
-    $ pip install -e git://github.com/rocky/python-columnize.git#egg=columnize
-    $ pydisasm --version
-    $ pydisasm src/columnize/__pycache__/__pkginfo__.cpython-38.pyc
+    $ pip install -e git://github.com/rocky/pycolumnize.git#egg=columnize
+    $ python src/columnize/columnize/__main__.py
+	$ python src/columnize/example.py
     $ pip uninstall columnize
     $ popd
 
 # Release on Github
 
-Goto https://github.com/rocky/python-columnize/releases/new
+Goto https://github.com/rocky/pycolumnize/releases/new
 
 Now check the *tagged* release. (Checking the untagged release was previously done).
 
 Todo: turn this into a script in `admin-tools`
 
     $ pushd /tmp/gittest
-    $ pip install -e git://github.com/rocky/python-columnize.git@$__version__#egg=columnize
-    $ pydisasm --version
-    $ pydisasm src/columnize/__pycache__/__pkginfo__.cpython-38.pyc
+    $ pip install -e git://github.com/rocky/pycolumnize.git@$__version__#egg=columnize
+    $ python src/columnize/columnize/__main__.py
+	$ python src/columnize/example.py
     $ pip uninstall columnize
     $ popd
 
